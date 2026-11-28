@@ -1,4 +1,5 @@
 import OpenStatus from "@/components/OpenStatus";
+import WaitlistButton from "@/components/WaitlistButton";
 import { hoursLines, locations } from "@/data/locations";
 
 const link =
@@ -90,6 +91,7 @@ export default function LocationBoard({ withMap = false }: { withMap?: boolean }
                   <span className="sr-only"> from {loc.name} (opens in new tab)</span>
                 </a>
               </div>
+              {loc.waitlistUrl && <WaitlistButton locationId={loc.id} url={loc.waitlistUrl} name={loc.name} />}
               <div className="flex gap-5 text-[14px]">
                 <a href={loc.mapsUrl} target="_blank" rel="noopener noreferrer" className={link}>
                   Directions
