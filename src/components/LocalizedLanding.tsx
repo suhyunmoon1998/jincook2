@@ -9,6 +9,7 @@ export const LANGUAGE_ALTERNATES: Record<string, string> = {
   en: "/",
   ko: "/ko",
   "zh-Hans": "/zh",
+  "zh-Hant": "/zh-tw",
   es: "/es",
   "x-default": "/",
 };

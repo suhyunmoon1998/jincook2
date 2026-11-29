@@ -35,7 +35,7 @@ function restaurant(loc: Location) {
     telephone: `+1${loc.phone.replace(/\D/g, "")}`,
     servesCuisine: "Korean",
     keywords:
-      "Korean restaurant, soondubu, soft tofu stew, 순두부, galbitang, 갈비탕, seolleongtang, 설렁탕, yukgaejang, 육개장, budae jjigae, 부대찌개, dwaeji gukbap, 돼지국밥, dolsot bibimbap, 돌솥 비빔밥, galbi jjim, 갈비찜, bulgogi, jeyuk, korean bbq, tteokbokki, korean pancake, korean dumplings, curry katsu",
+      "Korean restaurant, soondubu, soft tofu stew, 순두부, galbitang, 갈비탕, seolleongtang, 설렁탕, yukgaejang, 육개장, budae jjigae, 부대찌개, dwaeji gukbap, 돼지국밥, dolsot bibimbap, 돌솥 비빔밥, galbi jjim, 갈비찜, bulgogi, jeyuk, korean bbq, tteokbokki, korean pancake, korean dumplings, curry katsu, 洛杉矶韩国餐厅, 洛杉矶韩餐, 嫩豆腐汤, 石锅拌饭, 韩式排骨汤, 洛杉磯韓國餐廳, 嫩豆腐湯, 石鍋拌飯",
     address: {
       "@type": "PostalAddress",
       streetAddress: a.street,
