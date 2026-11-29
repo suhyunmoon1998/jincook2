@@ -30,7 +30,7 @@ export default function TakeoutPrompt() {
       aria-label="Order options"
       className="fixed bottom-20 left-1/2 -translate-x-1/2 z-[300] w-[calc(100vw-2rem)] max-w-sm"
     >
-      <div className="bg-ink border border-beige/20 rounded-2xl shadow-2xl p-5 relative">
+      <div className="relative rounded-2xl border border-beige/20 bg-gradient-to-b from-[#3a3225] to-ink p-5 shadow-[inset_0_1px_0_rgba(245,239,224,0.18),0_2px_0_rgba(0,0,0,0.5),0_12px_24px_-6px_rgba(0,0,0,0.55),0_32px_64px_-12px_rgba(0,0,0,0.5)] motion-safe:animate-[prompt-rise_320ms_cubic-bezier(0.2,0.8,0.2,1)]">
         <button
           ref={dismissRef}
           onClick={() => setDismissed(true)}
@@ -51,7 +51,7 @@ export default function TakeoutPrompt() {
           <Link
             href="/order"
             onClick={() => setDismissed(true)}
-            className="btn btn-primary btn-block"
+            className="btn btn-primary btn-block border-[#e8884a] bg-gradient-to-b from-[#e8854a] to-[#c9662b] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_4px_0_#8f4416,0_8px_14px_rgba(0,0,0,0.4)] transition-[transform,box-shadow] hover:-translate-y-px active:translate-y-[3px] active:shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_1px_0_#8f4416,0_2px_4px_rgba(0,0,0,0.4)]"
           >
             Take Out — Order Now
           </Link>
@@ -60,7 +60,7 @@ export default function TakeoutPrompt() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setDismissed(true)}
-            className="btn btn-soft btn-block"
+            className="btn btn-soft btn-block bg-gradient-to-b from-[#4a4234] to-[#393225] shadow-[inset_0_1px_0_rgba(245,239,224,0.16),0_4px_0_#16120a,0_8px_14px_rgba(0,0,0,0.35)] transition-[transform,box-shadow] hover:-translate-y-px active:translate-y-[3px] active:shadow-[inset_0_1px_0_rgba(245,239,224,0.12),0_1px_0_#16120a,0_2px_4px_rgba(0,0,0,0.35)]"
           >
             <MapPinIcon />
             Find Near Jincook

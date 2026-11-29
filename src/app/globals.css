@@ -307,3 +307,8 @@ html.oversized-widget textarea {
   );
   opacity: 0.35;
 }
+
+@keyframes prompt-rise {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
