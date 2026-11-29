@@ -24,6 +24,9 @@ export default function Footer() {
           <Link href="/zh" hrefLang="zh-Hans" lang="zh-Hans" className="font-grotesk text-xs text-beige/65 hover:text-beige transition-colors">
             中文
           </Link>
+          <Link href="/zh-tw" hrefLang="zh-Hant" lang="zh-Hant" className="font-grotesk text-xs text-beige/65 hover:text-beige transition-colors">
+            繁體中文
+          </Link>
           <Link href="/es" hrefLang="es" lang="es" className="font-grotesk text-xs text-beige/65 hover:text-beige transition-colors">
             Español
           </Link>

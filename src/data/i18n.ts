@@ -1,7 +1,7 @@
 // Localized landing-page copy for search visibility in Korean, Chinese and Spanish.
 // English lives on "/". Add a language by adding an entry here plus a route that renders it.
 
-export type Lang = "ko" | "zh" | "es";
+export type Lang = "ko" | "zh" | "zh-tw" | "es";
 
 export interface Dish { name: string; ko?: string; desc: string }
 
@@ -30,7 +30,7 @@ export interface LangContent {
   englishSite: string;
 }
 
-export const LANGS: Lang[] = ["ko", "zh", "es"];
+export const LANGS: Lang[] = ["ko", "zh", "zh-tw", "es"];
 
 export const content: Record<Lang, LangContent> = {
   ko: {
@@ -71,7 +71,7 @@ export const content: Record<Lang, LangContent> = {
     title: "Jin Cook 韩国餐厅 | 洛杉矶 格伦代尔、圣莫尼卡、市中心 嫩豆腐汤·排骨汤·石锅拌饭",
     description:
       "洛杉矶正宗韩国餐厅 Jin Cook(진쿡),三家分店:格伦代尔、圣莫尼卡、洛杉矶市中心。嫩豆腐汤、排骨汤、猪肉汤饭、石锅拌饭、炖排骨、咖喱炸猪排。在线订餐,自取或外送。",
-    keywords: ["洛杉矶韩国餐厅", "洛杉矶韩餐", "嫩豆腐汤", "韩国豆腐煲", "石锅拌饭", "韩式排骨汤", "韩式炖排骨", "格伦代尔韩餐", "圣莫尼卡韩餐", "洛杉矶市中心韩餐", "Jin Cook", "진쿡"],
+    keywords: ["洛杉矶韩国餐厅","洛杉矶韩餐","洛杉矶韩国料理","洛杉矶好吃的韩国菜","洛杉矶嫩豆腐","嫩豆腐汤","韩国豆腐煲","豆腐锅","石锅拌饭","韩式排骨汤","韩式牛排骨汤","韩式炖排骨","韩式猪肉汤饭","韩式炸猪排","咖喱炸猪排","格伦代尔韩餐","圣莫尼卡韩餐","洛杉矶市中心韩餐","洛杉矶外卖韩餐","Jin Cook","진쿡"],
     h1: "洛杉矶韩国餐厅 Jin Cook",
     intro:
       "Jin Cook 在格伦代尔、圣莫尼卡和洛杉矶市中心三地,用心烹制正宗韩国料理:热腾腾的嫩豆腐汤、浓郁的排骨汤、猪肉汤饭、滋滋作响的石锅拌饭,以及慢火炖煮的韩式炖排骨。欢迎在线订餐,到店自取或外送到家。",
@@ -92,6 +92,37 @@ export const content: Record<Lang, LangContent> = {
     directions: "导航",
     call: "电话",
     hoursLabels: { "Mon–Thu": "周一至周四", "Fri–Sat": "周五至周六", Sun: "周日" },
+    closed: "休息",
+    englishSite: "English site",
+  },
+  "zh-tw": {
+    tag: "zh-Hant",
+    ogLocale: "zh_TW",
+    label: "繁體中文",
+    title: "Jin Cook 韓國餐廳 | 洛杉磯 格倫代爾、聖塔莫尼卡、市中心 嫩豆腐湯·排骨湯·石鍋拌飯",
+    description:
+      "洛杉磯道地韓國餐廳 Jin Cook(진쿡),三家分店:格倫代爾、聖塔莫尼卡、洛杉磯市中心。嫩豆腐湯、排骨湯、豬肉湯飯、石鍋拌飯、燉排骨、咖哩炸豬排。線上訂餐,自取或外送。",
+    keywords: ["洛杉磯韓國餐廳","洛杉磯韓式料理","洛杉磯韓國菜","洛杉磯嫩豆腐","嫩豆腐湯","韓國豆腐煲","豆腐鍋","石鍋拌飯","韓式排骨湯","韓式燉排骨","韓式豬肉湯飯","韓式炸豬排","咖哩炸豬排","格倫代爾韓國餐廳","聖塔莫尼卡韓國餐廳","洛杉磯市中心韓國餐廳","洛杉磯外送韓餐","Jin Cook","진쿡"],
+    h1: "洛杉磯韓國餐廳 Jin Cook",
+    intro:
+      "Jin Cook 在格倫代爾、聖塔莫尼卡和洛杉磯市中心三地,用心烹調道地韓國料理:熱騰騰的嫩豆腐湯、濃郁的排骨湯、豬肉湯飯、滋滋作響的石鍋拌飯,以及慢火燉煮的韓式燉排骨。歡迎線上訂餐,到店自取或外送到家。",
+    dishesTitle: "招牌菜",
+    dishes: [
+      { name: "嫩豆腐湯", ko: "순두부찌개", desc: "香辣滑嫩的韓式嫩豆腐湯" },
+      { name: "排骨湯", ko: "갈비탕", desc: "慢火熬製的清澈濃郁牛排骨湯" },
+      { name: "豬肉湯飯", ko: "돼지국밥", desc: "奶白豬骨湯配豬肉片、韭菜和麵條" },
+      { name: "石鍋拌飯", ko: "돌솥비빔밥", desc: "滾燙石鍋,鍋巴香脆" },
+      { name: "韓式燉排骨", ko: "갈비찜", desc: "搭配蔬菜和年糕慢燉而成" },
+      { name: "咖哩炸豬排", ko: "커리 돈까스", desc: "石鍋盛裝的咖哩炸豬排" },
+    ],
+    orderTitle: "線上訂餐",
+    orderText: "透過 Toast 線上下單自取,或透過 DoorDash 外送。",
+    pickup: "到店自取",
+    delivery: "外送",
+    locationsTitle: "分店地址與營業時間",
+    directions: "導航",
+    call: "電話",
+    hoursLabels: { "Mon–Thu": "週一至週四", "Fri–Sat": "週五至週六", Sun: "週日" },
     closed: "休息",
     englishSite: "English site",
   },

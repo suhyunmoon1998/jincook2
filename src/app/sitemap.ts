@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "", priority: 1 },
     { path: "/ko", priority: 0.8 },
     { path: "/zh", priority: 0.8 },
+    { path: "/zh-tw", priority: 0.8 },
     { path: "/es", priority: 0.8 },
     { path: "/order", priority: 0.9 },
     { path: "/contact", priority: 0.9 },
