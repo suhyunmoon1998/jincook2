@@ -3,9 +3,10 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import LocationBoard from "@/components/LocationBoard";
 import RestaurantJsonLd from "@/components/RestaurantJsonLd";
+import { LANGUAGE_ALTERNATES } from "@/components/LocalizedLanding";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", languages: LANGUAGE_ALTERNATES },
 };
 
 const plates = [
