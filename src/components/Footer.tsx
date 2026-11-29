@@ -18,6 +18,15 @@ export default function Footer() {
           <Link href="/contact" className="font-grotesk text-xs text-beige/65 hover:text-beige transition-colors">
             Locations
           </Link>
+          <Link href="/ko" hrefLang="ko" lang="ko" className="font-grotesk text-xs text-beige/65 hover:text-beige transition-colors">
+            한국어
+          </Link>
+          <Link href="/zh" hrefLang="zh-Hans" lang="zh-Hans" className="font-grotesk text-xs text-beige/65 hover:text-beige transition-colors">
+            中文
+          </Link>
+          <Link href="/es" hrefLang="es" lang="es" className="font-grotesk text-xs text-beige/65 hover:text-beige transition-colors">
+            Español
+          </Link>
           <Link href="/privacy" className="font-grotesk text-xs text-beige/65 hover:text-beige transition-colors">
             Privacy Policy
           </Link>
