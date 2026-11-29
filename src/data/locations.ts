@@ -24,6 +24,8 @@ export interface Location {
   instagramUrl: string;
   pickupUrl: string;
   deliveryUrl: string;
+  /** Yelp waitlist page. The button only shows while the waitlist is switched on (see src/lib/waitlist.ts). */
+  waitlistUrl?: string;
 }
 
 const mapsQuery = (q: string) => encodeURIComponent(q).replace(/%20/g, "+");
@@ -71,6 +73,7 @@ export const locations: Location[] = [
     instagramUrl: "https://www.instagram.com/jincook_santamonica/",
     pickupUrl: "https://order.toasttab.com/online/jincook-santa-monica",
     deliveryUrl: "https://www.doordash.com/store/jin-cook-santa-monica-30742940/42525556/?delivery=true",
+    waitlistUrl: "https://www.yelp.com/waitlist/jincook-santa-monica-2",
   },
   {
     id: "dtla",
