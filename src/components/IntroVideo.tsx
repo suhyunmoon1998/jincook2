@@ -9,6 +9,14 @@ export default function IntroVideo() {
 
   useEffect(() => {
     if (sessionStorage.getItem("intro_seen")) return;
+    // The intro is a desktop flourish: on phones, with reduced motion or data saving it would only
+    // delay the first screen, so skip it entirely.
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
+    if (
+      !window.matchMedia("(min-width: 768px)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      nav.connection?.saveData
+    ) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setVisible(true);
     document.body.style.overflow = "hidden";
@@ -39,7 +47,7 @@ export default function IntroVideo() {
     >
       <video
         ref={videoRef}
-        src="/jincook2.mp4"
+        src="/intro.mp4"
         muted
         playsInline
         aria-hidden="true"

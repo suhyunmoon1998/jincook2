@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import LocationBoard from "@/components/LocationBoard";
 import RestaurantJsonLd from "@/components/RestaurantJsonLd";
+import LazyVideo from "@/components/LazyVideo";
 import { LANGUAGE_ALTERNATES } from "@/components/LocalizedLanding";
 
 export const metadata: Metadata = {
@@ -49,16 +50,17 @@ export default function Home() {
           <div className="order-1 lg:order-2 relative mx-auto w-[min(90vw,620px)] lg:ml-auto lg:w-[calc(100%+2.5rem)] lg:max-w-none lg:-mr-10 xl:w-[calc(100%+5rem)] xl:-mr-20 aspect-square">
             <div className="absolute inset-0 translate-x-[7%] translate-y-[5%] rounded-full bg-orange" aria-hidden="true" />
             <div className="absolute inset-0 rounded-full overflow-hidden border-[3px] border-ink bg-ink">
-              <video
-                src="/jincook.mp4"
-                poster="/photos/food-5.jpg"
-                autoPlay
-                loop
-                muted
-                playsInline
-                aria-hidden="true"
-                className="absolute inset-0 h-full w-full object-cover"
+              <Image
+                src="/photos/food-5.jpg"
+                alt=""
+                fill
+                priority
+                fetchPriority="high"
+                quality={50}
+                sizes="(max-width: 1024px) 90vw, 620px"
+                className="object-cover"
               />
+              <LazyVideo src="/hero-loop.mp4" className="absolute inset-0 h-full w-full object-cover" />
             </div>
           </div>
         </div>
