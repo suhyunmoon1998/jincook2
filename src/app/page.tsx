@@ -33,7 +33,7 @@ export default function Home() {
               bowl by bowl.
             </h1>
             <p className="mt-6 max-w-[30rem] text-[17px] leading-[1.75] text-ink/80">
-              Soft tofu stew (<span lang="ko">순두부</span>), beef short rib soup (<span lang="ko">갈비탕</span>), pork soup (<span lang="ko">돼지국밥</span>), hot stone bibimbap and slow-braised short rib, cooked at three kitchens across Los Angeles.
+              <strong className="font-semibold">Korean restaurant in Los Angeles.</strong> Soft tofu stew (<span lang="ko">순두부</span>), beef short rib soup (<span lang="ko">갈비탕</span>), pork soup (<span lang="ko">돼지국밥</span>), hot stone bibimbap (<span lang="ko">돌솥 비빔밥</span>) and braised short rib (<span lang="ko">갈비찜</span>), made fresh daily at three kitchens in Glendale, Santa Monica and Downtown LA.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/order" className="btn btn-primary btn-lg">
