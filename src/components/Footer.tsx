@@ -36,6 +36,9 @@ export default function Footer() {
           <Link href="/terms" className="font-grotesk text-xs text-beige/65 hover:text-beige transition-colors">
             Terms
           </Link>
+          <Link href="/accessibility" className="font-grotesk text-xs text-beige/65 hover:text-beige transition-colors">
+            Accessibility
+          </Link>
         </div>
       </div>
     </footer>

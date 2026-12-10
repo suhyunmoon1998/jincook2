@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const TEXT_CLASSES = ["", "bigger-text-1", "bigger-text-2", "bigger-text-3", "bigger-text-4"];
 const SPACING_CLASSES = ["", "text-spacing-1", "text-spacing-2", "text-spacing-3"];
@@ -26,6 +26,17 @@ const TOGGLE_OPTIONS = [
 
 export default function AccessibilityBar() {
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  // Escape closes the panel and hands focus back to the button that opened it.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { setOpen(false); toggleRef.current?.focus(); }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
   const [active, setActive] = useState<Set<string>>(new Set());
   const [textLevel, setTextLevel] = useState(0);
   const [spacingLevel, setSpacingLevel] = useState(0);
@@ -94,7 +105,7 @@ export default function AccessibilityBar() {
           className="bg-ink border border-beige/20 rounded-2xl shadow-2xl p-4 w-[calc(100vw-2rem)] sm:w-56 mb-1 max-h-[70vh] overflow-y-auto"
         >
           <div className="flex items-center justify-between mb-3">
-            <p className="font-grotesk text-[10px] font-bold uppercase tracking-widest text-beige/50">
+            <p className="font-grotesk text-[10px] font-bold uppercase tracking-widest text-beige/80">
               Accessibility
             </p>
             <button
@@ -198,6 +209,7 @@ export default function AccessibilityBar() {
       )}
 
       <button
+        ref={toggleRef}
         onClick={() => setOpen(!open)}
         aria-label="Accessibility options"
         aria-expanded={open}
