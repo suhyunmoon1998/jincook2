@@ -1,13 +1,12 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 export default function TakeoutPrompt() {
   const [visible, setVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
-  const dismissRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
   // Already on the order page — the prompt would only be in the way.
   const onOrderFlow = pathname.startsWith("/order");
@@ -17,22 +16,25 @@ export default function TakeoutPrompt() {
     return () => clearTimeout(timer);
   }, []);
 
+  // A promo that appears on its own must not grab focus or trap it: it is a plain region the
+  // visitor can reach with Tab, and Escape closes it.
   useEffect(() => {
-    if (visible && !dismissed) dismissRef.current?.focus();
+    if (!visible || dismissed) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setDismissed(true); };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
   }, [visible, dismissed]);
 
   if (!visible || dismissed || onOrderFlow) return null;
 
   return (
     <div
-      role="dialog"
-      aria-modal="true"
+      role="region"
       aria-label="Order options"
       className="fixed bottom-20 left-1/2 -translate-x-1/2 z-[300] w-[calc(100vw-2rem)] max-w-sm"
     >
       <div className="relative rounded-2xl border border-beige/20 bg-gradient-to-b from-[#3a3225] to-ink p-5 shadow-[inset_0_1px_0_rgba(245,239,224,0.18),0_2px_0_rgba(0,0,0,0.5),0_12px_24px_-6px_rgba(0,0,0,0.55),0_32px_64px_-12px_rgba(0,0,0,0.5)] motion-safe:animate-[prompt-rise_320ms_cubic-bezier(0.2,0.8,0.2,1)]">
         <button
-          ref={dismissRef}
           onClick={() => setDismissed(true)}
           aria-label="Dismiss order prompt"
           className="absolute top-3 right-3 text-beige/70 hover:text-beige p-1"
@@ -73,7 +75,7 @@ export default function TakeoutPrompt() {
 
 function MapPinIcon() {
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
     </svg>
   );

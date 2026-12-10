@@ -52,7 +52,7 @@ export default function PhotoCarousel() {
             aria-selected={i === current}
             aria-label={`Photo ${i + 1}`}
             onClick={() => setCurrent(i)}
-            className="group flex h-6 items-center px-0.5 focus-visible:outline-none"
+            className="group flex h-6 min-w-6 items-center justify-center focus-visible:outline-none"
           >
             <span
               className="block h-1.5 rounded-full transition-all duration-300 group-hover:bg-white/70 group-focus-visible:ring-2 group-focus-visible:ring-white group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-ink"

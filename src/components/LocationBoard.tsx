@@ -22,7 +22,7 @@ export default function LocationBoard({ withMap = false }: { withMap?: boolean }
             }`}
           >
             <div>
-              <h3 className="font-brush text-[30px] lg:text-[40px] leading-none">{loc.name}</h3>
+              <h2 className="font-brush text-[30px] lg:text-[40px] leading-none">{loc.name}</h2>
               <div className="mt-3">
                 <OpenStatus hours={hours} />
               </div>
