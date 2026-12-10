@@ -18,7 +18,7 @@ export default function AccessibilityPage() {
         <div className="space-y-8 text-base leading-relaxed" style={{ color: "var(--color-muted)" }}>
           <p>Last updated: December 10, 2026</p>
           <Section title="Our Commitment">
-            Jin Cook is committed to making jincooks.com usable by as many people as possible, including people with disabilities. We are working toward the Web Content Accessibility Guidelines (WCAG) 2.1, Level AA, and we review the site regularly against that standard.
+            Jin Cook is committed to making jincooks.com usable by as many people as possible, including people with disabilities. The pages of jincooks.com are designed and checked to meet the Web Content Accessibility Guidelines (WCAG) 2.1, Level AA, and we review the site regularly against that standard.
           </Section>
           <Section title="What We Have Done">
             <ul className="list-disc pl-5 space-y-1">
@@ -32,7 +32,7 @@ export default function AccessibilityPage() {
             </ul>
           </Section>
           <Section title="Known Limitations">
-            Ordering is handled by our partners Toast (pickup) and DoorDash (delivery). Their websites and apps are outside our control and may not meet the same standard. Some photos and the map and review links come from third-party services. If anything on our site is hard to use, please tell us and we will work on it, or help you place your order directly.
+            Our menu, food photos and dish descriptions are provided by our ordering partners, Toast (pickup) and DoorDash (delivery), and orders are placed on their websites and apps. Those services are operated by third parties and are outside our control, so they may not meet the same standard. If anything on our site or on those services is hard to use, please tell us and we will work on it, or help you place your order directly.
           </Section>
           <Section title="Status">
             We have tested the site with automated accessibility tools and manual keyboard checks and fixed the problems found. This statement describes our goals and our efforts; it is not a certification, and no website can promise to be perfect for everyone. We continue to improve the site as we find issues.
