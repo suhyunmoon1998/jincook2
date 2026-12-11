@@ -310,16 +310,21 @@ html.oversized-widget textarea {
   to { opacity: 1; transform: none; }
 }
 
-/* Attention ring on the accessibility button: three pulses (~4.8s, under the 5s limit of WCAG 2.2.2),
-   no flashing, and off entirely for visitors who ask for reduced motion. */
+/* Attention ring on the accessibility button: one soft pulse every 5s, always on so the button stays easy to find.
+   Slow and non-flashing (0.2 Hz, far under the 3-flashes-per-second limit). Off for visitors who ask for reduced
+   motion, and hidden by the panel's "Pause Animations" option (html.reduce-motion). */
 .a11y-ring {
   border: 2px solid #e06b2a;
-  animation: a11y-ring 1.6s ease-out 3 both;
+  animation: a11y-ring 5s ease-out infinite both;
 }
 @keyframes a11y-ring {
   0% { transform: scale(1); opacity: 0.9; }
+  28% { transform: scale(1.9); opacity: 0; }
   100% { transform: scale(1.9); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .a11y-ring { display: none; }
+}
+html.reduce-motion .a11y-ring {
+  display: none;
 }
