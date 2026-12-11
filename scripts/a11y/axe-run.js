@@ -21,7 +21,7 @@ const tags = ['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice'
     }
   }
   await b.close();
-  fs.writeFileSync(process.argv[4] || '/tmp/claude-0/-home-claude/ed2c54b6-e4b8-56cf-ae0b-e3733bceb869/scratchpad/axe-before.json', JSON.stringify(out, null, 1));
+  fs.writeFileSync(process.argv[4] || 'axe-results.json', JSON.stringify(out, null, 1));
   const agg = {};
   for (const [k, vs] of Object.entries(out)) for (const v of vs) { (agg[v.id] ||= { impact: v.impact, help: v.help, pages: new Set(), n: 0, sample: v.sample }); agg[v.id].pages.add(k); agg[v.id].n += v.n; }
   console.log('pages x viewports:', Object.keys(out).length, ' clean:', Object.entries(out).filter(([k,v]) => !v.length).length);

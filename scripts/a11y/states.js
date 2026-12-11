@@ -1,5 +1,5 @@
 const { chromium } = require('playwright');
-const axePath = '/tmp/claude-0/-home-claude/ed2c54b6-e4b8-56cf-ae0b-e3733bceb869/scratchpad/ax/node_modules/axe-core/axe.min.js';
+const axePath = require.resolve('axe-core/axe.min.js');
 const base = process.argv[2];
 const tags = ['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice'];
 async function axeNow(p, label) {
