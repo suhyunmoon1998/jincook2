@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { locations } from "@/data/locations";
-import { content, dishImages, gallery, galleryTitle, LANGS, type Lang } from "@/data/i18n";
+import { content, dishImages, LANGS, type Lang } from "@/data/i18n";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 /** hreflang map shared by "/" and every localized page. */
@@ -88,15 +88,6 @@ export default function LocalizedLanding({ lang }: { lang: Lang }) {
                 {d.ko && <>{" "}<span lang="ko" className="ml-2 text-base font-normal text-ink/60">{d.ko}</span></>}
               </h3>
               <p className="mt-1 text-ink/75">{d.desc}</p>
-            </li>
-          ))}
-        </ul>
-
-        <h2 className="mt-14 text-2xl font-semibold text-ink">{galleryTitle[lang]}</h2>
-        <ul className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3">
-          {gallery.map((g) => (
-            <li key={g.src} className="relative aspect-square overflow-hidden rounded-md bg-ink/5">
-              <Image src={g.src} alt={g.alt[lang]} fill sizes="(min-width: 640px) 280px, 45vw" className="object-cover" />
             </li>
           ))}
         </ul>
