@@ -188,3 +188,58 @@ export const dishImages: Record<Lang, Record<number, DishImage>> = {
     5: { src: "/photos/food-5.jpg", alt: "Chuleta de cerdo empanizada con curry y arroz en una olla de piedra, con un chile verde encima" },
   },
 };
+
+/** Extra photo gallery for the localized pages: shared files, per-language heading and alt text. */
+export const galleryTitle: Record<Lang, string> = {
+  ko: "사진으로 보는 진쿡",
+  zh: "图片中的 Jin Cook",
+  "zh-tw": "圖片中的 Jin Cook",
+  es: "Jin Cook en fotos",
+};
+export const gallery: { src: string; alt: Record<Lang, string> }[] = [
+  {
+    src: "/photos/dumplings.jpg",
+    alt: {
+      ko: "대나무 찜기에 담긴 찐만두와 간장 소스 한 컵",
+      zh: "竹蒸笼里的蒸饺,中间放着一小杯酱油蘸料",
+      "zh-tw": "竹蒸籠裡的蒸餃,中間放著一小杯醬油沾醬",
+      es: "Dumplings al vapor en una vaporera de bambú con un vasito de salsa de soja",
+    },
+  },
+  {
+    src: "/photos/food-4.jpg",
+    alt: {
+      ko: "밥과 여러 가지 반찬이 함께 나오는 돈까스 한 상",
+      zh: "炸猪排配米饭和多样韩式小菜",
+      "zh-tw": "炸豬排配白飯和多樣韓式小菜",
+      es: "Chuleta de cerdo empanizada con arroz y varios acompañamientos coreanos",
+    },
+  },
+  {
+    src: "/photos/food-2.jpg",
+    alt: {
+      ko: "검은 돌솥에서 숟가락으로 비비고 있는 비빔밥, 나물과 밥이 섞여 있음",
+      zh: "黑色石锅中正用勺子搅拌的拌饭,蔬菜和米饭已混合",
+      "zh-tw": "黑色石鍋中正用湯匙攪拌的拌飯,蔬菜和白飯已混合",
+      es: "Bibimbap en una olla de piedra negra mezclándose con una cuchara, con verduras y arroz",
+    },
+  },
+  {
+    src: "/photos/exterior.jpg",
+    alt: {
+      ko: "갈색 차양에 진쿡 간판이 달린 가게 입구와 나무 문, 영업시간 표지판",
+      zh: "带有 Jin Cook 标志的棕色遮阳篷、木门和营业时间招牌的店门口",
+      "zh-tw": "帶有 Jin Cook 標誌的棕色遮陽篷、木門和營業時間招牌的店門口",
+      es: "Entrada del restaurante con toldo marrón de Jin Cook, puerta de madera y cartel de horario",
+    },
+  },
+  {
+    src: "/photos/food-1.jpg",
+    alt: {
+      ko: "밤에 불이 켜진 진쿡 간판과 유리문이 있는 매장 외관",
+      zh: "夜晚亮着 Jin Cook 招牌、带玻璃门的店面外观",
+      "zh-tw": "夜晚亮著 Jin Cook 招牌、帶玻璃門的店面外觀",
+      es: "Fachada del restaurante de noche, con el letrero iluminado de Jin Cook y puerta de cristal",
+    },
+  },
+];
