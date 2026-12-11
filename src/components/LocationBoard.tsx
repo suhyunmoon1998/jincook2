@@ -53,7 +53,7 @@ export default function LocationBoard({ withMap = false }: { withMap?: boolean }
             )}
 
             {withMap && (
-              <div className="lg:row-span-2 lg:col-start-2 lg:row-start-1 relative h-[220px] lg:h-[260px] overflow-hidden border-2 border-background/80 bg-ink">
+              <div className="lg:row-span-3 lg:col-start-2 lg:row-start-1 relative h-[220px] lg:h-auto lg:min-h-[260px] lg:self-stretch overflow-hidden border-2 border-background/80 bg-ink">
                 <iframe
                   src={loc.mapEmbedUrl}
                   width="100%"
