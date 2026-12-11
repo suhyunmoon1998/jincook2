@@ -1,7 +1,8 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { locations } from "@/data/locations";
-import { content, LANGS, type Lang } from "@/data/i18n";
+import { content, dishImages, LANGS, type Lang } from "@/data/i18n";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 /** hreflang map shared by "/" and every localized page. */
@@ -69,11 +70,22 @@ export default function LocalizedLanding({ lang }: { lang: Lang }) {
 
         <h2 className="mt-14 text-2xl font-semibold text-ink">{c.dishesTitle}</h2>
         <ul className="mt-5 grid gap-4 sm:grid-cols-2">
-          {c.dishes.map((d) => (
+          {c.dishes.map((d, i) => (
             <li key={d.name} className="rounded-lg border border-ink/15 p-4">
+              {dishImages[lang][i] && (
+                <div className="relative mb-3 aspect-[4/3] overflow-hidden rounded-md bg-ink/5">
+                  <Image
+                    src={dishImages[lang][i].src}
+                    alt={dishImages[lang][i].alt}
+                    fill
+                    sizes="(min-width: 640px) 380px, 90vw"
+                    className="object-cover"
+                  />
+                </div>
+              )}
               <h3 className="text-lg font-semibold text-ink">
                 {d.name}
-                {d.ko && <span lang="ko" className="ml-2 text-base font-normal text-ink/60">{d.ko}</span>}
+                {d.ko && <>{" "}<span lang="ko" className="ml-2 text-base font-normal text-ink/60">{d.ko}</span></>}
               </h3>
               <p className="mt-1 text-ink/75">{d.desc}</p>
             </li>

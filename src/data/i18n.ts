@@ -158,3 +158,33 @@ export const content: Record<Lang, LangContent> = {
     englishSite: "English site",
   },
 };
+
+/** Dish photos with a description in each language (index = position in `dishes`). Same order in every language. */
+export interface DishImage { src: string; alt: string }
+const WIX = "https://static.wixstatic.com/media/";
+export const dishImages: Record<Lang, Record<number, DishImage>> = {
+  ko: {
+    2: { src: `${WIX}8b8c8d_05d5059cf7264c9aac3ac6dfa760f27a~mv2.jpg`, alt: "뽀얀 국물에 수육과 부추, 소면이 담긴 돼지국밥 한 그릇" },
+    3: { src: "/photos/food-6.jpg", alt: "검은 돌솥에 담긴 돌솥비빔밥과 불고기, 계란프라이" },
+    4: { src: `${WIX}8b8c8d_ac93f76553b840fc98ead9c5c2ef17f4~mv2.jpg`, alt: "당근, 무, 떡을 넣어 윤기 나게 졸인 갈비찜" },
+    5: { src: "/photos/food-5.jpg", alt: "돌솥에 밥과 함께 담긴 카레 돈까스, 초록 고추를 올림" },
+  },
+  zh: {
+    2: { src: `${WIX}8b8c8d_05d5059cf7264c9aac3ac6dfa760f27a~mv2.jpg`, alt: "一碗奶白汤底的猪肉汤饭,配猪肉片、韭菜和面条" },
+    3: { src: "/photos/food-6.jpg", alt: "黑色石锅中的石锅拌饭,配烤牛肉和煎蛋" },
+    4: { src: `${WIX}8b8c8d_ac93f76553b840fc98ead9c5c2ef17f4~mv2.jpg`, alt: "配胡萝卜、白萝卜和年糕的酱汁炖排骨" },
+    5: { src: "/photos/food-5.jpg", alt: "石锅中的咖喱炸猪排配米饭,上面放有一根青辣椒" },
+  },
+  "zh-tw": {
+    2: { src: `${WIX}8b8c8d_05d5059cf7264c9aac3ac6dfa760f27a~mv2.jpg`, alt: "一碗奶白湯底的豬肉湯飯,配豬肉片、韭菜和麵條" },
+    3: { src: "/photos/food-6.jpg", alt: "黑色石鍋中的石鍋拌飯,配烤牛肉和煎蛋" },
+    4: { src: `${WIX}8b8c8d_ac93f76553b840fc98ead9c5c2ef17f4~mv2.jpg`, alt: "配紅蘿蔔、白蘿蔔和年糕的醬汁燉排骨" },
+    5: { src: "/photos/food-5.jpg", alt: "石鍋中的咖哩炸豬排配米飯,上面放有一根青辣椒" },
+  },
+  es: {
+    2: { src: `${WIX}8b8c8d_05d5059cf7264c9aac3ac6dfa760f27a~mv2.jpg`, alt: "Un tazón de sopa de cerdo con caldo blanco, rebanadas de cerdo, cebollín y fideos" },
+    3: { src: "/photos/food-6.jpg", alt: "Bibimbap en una olla de piedra negra con bulgogi y huevo frito" },
+    4: { src: `${WIX}8b8c8d_ac93f76553b840fc98ead9c5c2ef17f4~mv2.jpg`, alt: "Costilla estofada brillante con zanahoria, rábano y pastel de arroz" },
+    5: { src: "/photos/food-5.jpg", alt: "Chuleta de cerdo empanizada con curry y arroz en una olla de piedra, con un chile verde encima" },
+  },
+};
