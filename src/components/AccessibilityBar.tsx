@@ -219,8 +219,8 @@ export default function AccessibilityBar() {
         onClick={() => { setSeen(true); setOpen(!open); }}
         aria-label="Accessibility options"
         aria-expanded={open}
-        className="w-12 h-12 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
-        style={{ backgroundColor: open ? "#2b2416" : "#e06b2a", color: open ? "#e06b2a" : "#2b2416", border: "2px solid #e06b2a" }}
+        className="w-16 h-16 sm:w-[60px] sm:h-[60px] rounded-full flex items-center justify-center shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+        style={{ backgroundColor: open ? "#2b2416" : "#e06b2a", color: open ? "#e06b2a" : "#2b2416", border: "3px solid #e06b2a" }}
       >
         <AccessibilityIcon />
       </button>
@@ -231,7 +231,7 @@ export default function AccessibilityBar() {
 
 function AccessibilityIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <circle cx="12" cy="4" r="2" />
       <path d="M19 9H5a1 1 0 000 2h5v2l-2 7h2l1.5-5h1L13 20h2l-2-7V11h5a1 1 0 000-2z" />
     </svg>
