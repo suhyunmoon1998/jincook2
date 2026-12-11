@@ -27,6 +27,8 @@ const TOGGLE_OPTIONS = [
 export default function AccessibilityBar() {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  // The attention ring plays three times (about 5s) and never again once the panel has been opened.
+  const [seen, setSeen] = useState(false);
 
   // Escape closes the panel and hands focus back to the button that opened it.
   useEffect(() => {
@@ -208,9 +210,13 @@ export default function AccessibilityBar() {
         </div>
       )}
 
+      <div className="relative">
+      {!seen && !open && (
+        <span aria-hidden="true" className="a11y-ring pointer-events-none absolute inset-0 rounded-full" />
+      )}
       <button
         ref={toggleRef}
-        onClick={() => setOpen(!open)}
+        onClick={() => { setSeen(true); setOpen(!open); }}
         aria-label="Accessibility options"
         aria-expanded={open}
         className="w-12 h-12 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
@@ -218,6 +224,7 @@ export default function AccessibilityBar() {
       >
         <AccessibilityIcon />
       </button>
+      </div>
     </div>
   );
 }
