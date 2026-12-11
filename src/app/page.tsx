@@ -83,7 +83,7 @@ export default function Home() {
                   className="object-cover"
                 />
                 <figcaption className="absolute left-0 bottom-0 bg-background border-t-2 border-r-2 border-ink px-3 py-2">
-                  <span className="block font-brush text-[17px] leading-tight text-ink">{p.ko}</span>
+                  <span className="block font-brush text-[17px] leading-tight text-ink" lang="ko">{p.ko}</span>
                   <span className="block text-[13px] text-ink/75">{p.en}</span>
                 </figcaption>
               </figure>

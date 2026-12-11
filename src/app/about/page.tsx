@@ -106,7 +106,7 @@ export default function AboutPage() {
       {/* ── 5000 years ───────────────────────────────────── */}
       <section className="bg-ink py-20 lg:py-24 text-center relative overflow-hidden">
         <img src="/hanok.jpg" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover opacity-[0.09] mix-blend-luminosity pointer-events-none select-none" />
-        <div className="absolute inset-0 opacity-[0.035] flex items-center justify-center pointer-events-none">
+        <div aria-hidden="true" className="absolute inset-0 opacity-[0.035] flex items-center justify-center pointer-events-none">
           <span className="font-brush text-[320px] text-background leading-none">한</span>
         </div>
         <div className="relative z-10 mx-auto max-w-3xl px-6">
@@ -121,7 +121,7 @@ export default function AboutPage() {
 
       {/* ── History pillars ──────────────────────────────── */}
       <section className="bg-background py-12 lg:py-28 relative overflow-hidden">
-        <span className="absolute right-8 top-1/2 -translate-y-1/2 font-brush text-[220px] lg:text-[300px] leading-none select-none pointer-events-none opacity-[0.04] text-ink">
+        <span aria-hidden="true" className="absolute right-8 top-1/2 -translate-y-1/2 font-brush text-[220px] lg:text-[300px] leading-none select-none pointer-events-none opacity-[0.04] text-ink">
           식
         </span>
         <div className="relative z-10 mx-auto max-w-8xl px-6 md:px-10 lg:px-20">
@@ -129,14 +129,14 @@ export default function AboutPage() {
             {history.map((item) => (
               <div key={item.number} className="grid lg:grid-cols-[100px_1fr_1.2fr] gap-4 lg:gap-16 items-start py-8 lg:py-12">
                 <div className="flex items-center gap-3 lg:flex-col lg:items-start lg:gap-1">
-                  <span className="font-brush text-[32px] text-green leading-none">{item.ko}</span>
+                  <span className="font-brush text-[32px] text-green leading-none" lang="ko">{item.ko}</span>
                 </div>
                 <h3 className="font-brush text-[26px] lg:text-[32px] text-ink leading-tight">
                   {item.heading.split("\n").map((line, i) => (
                     <span key={i}>{line}{i === 0 && <br />}</span>
                   ))}
                 </h3>
-                <p className="font-grotesk text-[15px] text-ink/60 leading-[1.85]">{item.desc}</p>
+                <p className="font-grotesk text-[15px] text-ink/60 leading-[1.85]">{withKo(item.desc)}</p>
               </div>
             ))}
           </div>
@@ -192,9 +192,9 @@ export default function AboutPage() {
           <div className="flex flex-col divide-y divide-ink/10">
             {values.map((v) => (
               <div key={v.ko} className="grid lg:grid-cols-[100px_1fr_1.2fr] gap-4 lg:gap-16 items-start py-7 lg:py-10">
-                <span className="font-brush text-[36px] text-green leading-none">{v.ko}</span>
+                <span className="font-brush text-[36px] text-green leading-none" lang="ko">{v.ko}</span>
                 <h3 className="font-brush text-[26px] lg:text-[30px] text-ink leading-tight">{v.en}</h3>
-                <p className="font-grotesk text-[15px] text-ink/60 leading-[1.85]">{v.desc}</p>
+                <p className="font-grotesk text-[15px] text-ink/60 leading-[1.85]">{withKo(v.desc)}</p>
               </div>
             ))}
           </div>
@@ -203,7 +203,7 @@ export default function AboutPage() {
 
       {/* ── CTA ──────────────────────────────────────────── */}
       <section className="py-14 lg:py-28 bg-ink relative overflow-hidden">
-        <div className="absolute inset-0 opacity-[0.03] pointer-events-none flex items-center justify-center">
+        <div aria-hidden="true" className="absolute inset-0 opacity-[0.03] pointer-events-none flex items-center justify-center">
           <span className="font-brush text-[280px] text-background leading-none">맛</span>
         </div>
         <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
@@ -224,5 +224,12 @@ export default function AboutPage() {
       </section>
 
     </div>
+  );
+}
+
+/** Wraps any Hangul in a lang="ko" span so screen readers pronounce it correctly (WCAG 3.1.2). */
+function withKo(text: string) {
+  return text.split(/([\uAC00-\uD7A3]+)/).map((part, i) =>
+    /[\uAC00-\uD7A3]/.test(part) ? <span key={i} lang="ko">{part}</span> : part
   );
 }
