@@ -33,7 +33,9 @@ function restaurant(loc: Location) {
     image: `${SITE_URL}/photos/food-5.jpg`,
     logo: `${SITE_URL}/logo.png`,
     telephone: `+1${loc.phone.replace(/\D/g, "")}`,
+    description: loc.about,
     servesCuisine: "Korean",
+    hasMap: loc.mapsUrl,
     keywords:
       "Korean restaurant, soondubu, soft tofu stew, 순두부, galbitang, 갈비탕, seolleongtang, 설렁탕, yukgaejang, 육개장, budae jjigae, 부대찌개, dwaeji gukbap, 돼지국밥, dolsot bibimbap, 돌솥 비빔밥, galbi jjim, 갈비찜, bulgogi, jeyuk, korean bbq, tteokbokki, korean pancake, korean dumplings, curry katsu, 洛杉矶韩国餐厅, 洛杉矶韩餐, 嫩豆腐汤, 石锅拌饭, 韩式排骨汤, 洛杉磯韓國餐廳, 嫩豆腐湯, 石鍋拌飯",
     address: {
@@ -53,7 +55,7 @@ function restaurant(loc: Location) {
         closes: to24(close),
       };
     }),
-    sameAs: [loc.instagramUrl],
+    sameAs: [loc.instagramUrl, loc.mapsUrl, ...(loc.yelpUrl ? [loc.yelpUrl] : [])],
     potentialAction: {
       "@type": "OrderAction",
       target: { "@type": "EntryPoint", urlTemplate: loc.pickupUrl, actionPlatform: "http://schema.org/DesktopWebPlatform" },
