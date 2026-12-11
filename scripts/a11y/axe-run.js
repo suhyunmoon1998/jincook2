@@ -1,6 +1,6 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
-const axePath = require.resolve('/tmp/claude-0/-home-claude/ed2c54b6-e4b8-56cf-ae0b-e3733bceb869/scratchpad/ax/node_modules/axe-core/axe.min.js');
+const axePath = require.resolve('axe-core/axe.min.js');
 const base = process.argv[2];
 const pages = ['/', '/order', '/contact', '/about', '/privacy', '/terms', '/ko', '/zh', '/zh-tw', '/es'].concat(process.argv[3] ? process.argv[3].split(',') : []);
 const tags = ['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice'];
