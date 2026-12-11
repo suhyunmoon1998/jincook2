@@ -219,10 +219,11 @@ export default function AccessibilityBar() {
         onClick={() => { setSeen(true); setOpen(!open); }}
         aria-label="Accessibility options"
         aria-expanded={open}
-        className="w-16 h-16 sm:w-[60px] sm:h-[60px] rounded-full flex items-center justify-center shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+        className="h-16 sm:h-[60px] pl-4 pr-5 gap-2 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
         style={{ backgroundColor: open ? "#2b2416" : "#e06b2a", color: open ? "#e06b2a" : "#2b2416", border: "3px solid #e06b2a" }}
       >
         <AccessibilityIcon />
+        <span className="text-[15px] font-semibold leading-none">Accessibility</span>
       </button>
       </div>
     </div>
