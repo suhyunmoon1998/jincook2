@@ -20,12 +20,16 @@ export interface Location {
   hours: HoursRow[];
   mapsUrl: string;
   mapEmbedUrl: string;
+  /** Plain-language intro for the location (shown on /contact and in structured data). */
+  about: string;
   instagram: string;
   instagramUrl: string;
   pickupUrl: string;
   deliveryUrl: string;
   /** Yelp waitlist page. The button only shows while the waitlist is switched on (see src/lib/waitlist.ts). */
   waitlistUrl?: string;
+  /** Yelp business page. Add the real URL here and it is linked from the structured data automatically. */
+  yelpUrl?: string;
 }
 
 const mapsQuery = (q: string) => encodeURIComponent(q).replace(/%20/g, "+");
@@ -50,6 +54,7 @@ export const locations: Location[] = [
       { label: "Sun", time: "11:30am–11pm" },
     ],
     ...mapLinks("310 N Brand Blvd Glendale CA 91203"),
+    about: "Jin Cook Glendale is a Korean restaurant at 310 N Brand Blvd in Glendale, California, serving soft tofu stew (순두부찌개), galbitang beef short rib soup (갈비탕), pork soup (돼지국밥), dolsot bibimbap (돌솥비빔밥), braised short ribs (갈비찜) and curry katsu. Order pickup online through Toast or delivery through DoorDash.",
     instagram: "@jincook_glendale",
     instagramUrl: "https://www.instagram.com/jincook_glendale/",
     pickupUrl: "https://order.toasttab.com/online/jincook",
@@ -69,6 +74,7 @@ export const locations: Location[] = [
       { label: "Sun", time: "11:30am–9:30pm" },
     ],
     ...mapLinks("3001 Wilshire Blvd Santa Monica CA 90403"),
+    about: "Jin Cook Santa Monica is a Korean restaurant on Wilshire Blvd in Santa Monica, California, serving soft tofu stew (순두부찌개), galbitang beef short rib soup (갈비탕), pork soup (돼지국밥), dolsot bibimbap (돌솥비빔밥), braised short ribs (갈비찜) and curry katsu. Order pickup online through Toast or delivery through DoorDash.",
     instagram: "@jincook_santamonica",
     instagramUrl: "https://www.instagram.com/jincook_santamonica/",
     pickupUrl: "https://order.toasttab.com/online/jincook-santa-monica",
@@ -87,6 +93,7 @@ export const locations: Location[] = [
       { label: "Sun", time: "11:30am–10:30pm" },
     ],
     ...mapLinks("337 E 1st St Los Angeles CA 90012"),
+    about: "Jin Cook Downtown LA is a Korean restaurant at 337 E 1st St in Downtown Los Angeles, serving soft tofu stew (순두부찌개), galbitang beef short rib soup (갈비탕), pork soup (돼지국밥), dolsot bibimbap (돌솥비빔밥), braised short ribs (갈비찜) and curry katsu. Order pickup online through Toast or delivery through DoorDash.",
     instagram: "@jincookdtla",
     instagramUrl: "https://www.instagram.com/jincookdtla",
     pickupUrl: "https://order.toasttab.com/online/jincook-dtlt",

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import LocationBoard from "@/components/LocationBoard";
+import FaqSection from "@/components/FaqSection";
 
 export const metadata: Metadata = {
   title: "Locations & Hours | Jin Cook Korean Restaurant",
@@ -15,6 +16,7 @@ export default function ContactPage() {
         <div className="mt-10 lg:mt-14">
           <LocationBoard withMap />
         </div>
+        <FaqSection />
       </div>
     </div>
   );
