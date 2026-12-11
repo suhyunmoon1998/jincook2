@@ -11,11 +11,11 @@ export const metadata: Metadata = {
 };
 
 const plates = [
-  { src: "/photos/food-6.jpg", ko: "돌솥 불고기 · 돌솥 비빔밥", en: "Hot stone, straight from the fire", className: "col-span-2 row-span-2" },
-  { src: "/photos/food-5.jpg", ko: "커리 돈까스", en: "Curry katsu on hot stone", className: "" },
-  { src: "https://static.wixstatic.com/media/8b8c8d_ac93f76553b840fc98ead9c5c2ef17f4~mv2.jpg", ko: "갈비찜", en: "Braised short rib with vegetables and rice cake", className: "" },
-  { src: "https://static.wixstatic.com/media/8b8c8d_05d5059cf7264c9aac3ac6dfa760f27a~mv2.jpg", ko: "돼지 국밥", en: "Pork broth, sliced pork, chives and flour noodle", className: "" },
-  { src: "/photos/food-3.jpg", ko: "찐만두", en: "Steamed pork dumplings", className: "" },
+  { src: "/photos/food-6.jpg", ko: "돌솥 불고기 · 돌솥 비빔밥", en: "Hot stone, straight from the fire", alt: "Bibimbap and bulgogi sizzling in black hot stone bowls", className: "col-span-2 row-span-2" },
+  { src: "/photos/food-5.jpg", ko: "커리 돈까스", en: "Curry katsu on hot stone", alt: "Breaded pork cutlet with curry sauce and rice in a stone bowl", className: "" },
+  { src: "https://static.wixstatic.com/media/8b8c8d_ac93f76553b840fc98ead9c5c2ef17f4~mv2.jpg", ko: "갈비찜", en: "Braised short rib with vegetables and rice cake", alt: "Glazed braised short rib with carrots, radish and rice cake in a bowl", className: "" },
+  { src: "https://static.wixstatic.com/media/8b8c8d_05d5059cf7264c9aac3ac6dfa760f27a~mv2.jpg", ko: "돼지 국밥", en: "Pork broth, sliced pork, chives and flour noodle", alt: "A bowl of pork soup with sliced pork, chives and noodles", className: "" },
+  { src: "/photos/food-3.jpg", ko: "찐만두", en: "Steamed pork dumplings", alt: "Steamed pork dumplings on a plate", className: "" },
 ];
 
 export default function Home() {
@@ -52,7 +52,7 @@ export default function Home() {
             <div className="absolute inset-0 rounded-full overflow-hidden border-[3px] border-ink bg-ink">
               <Image
                 src="/photos/food-5.jpg"
-                alt=""
+                alt="Curry katsu with rice in a sizzling hot stone bowl"
                 fill
                 priority
                 fetchPriority="high"
@@ -77,7 +77,7 @@ export default function Home() {
               <figure key={p.src} className={`relative overflow-hidden border-2 border-ink bg-ink ${p.className}`}>
                 <Image
                   src={p.src}
-                  alt={p.en}
+                  alt={p.alt}
                   fill
                   sizes="(min-width: 1024px) 40vw, 50vw"
                   className="object-cover"
