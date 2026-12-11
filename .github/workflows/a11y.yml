@@ -1,0 +1,26 @@
+name: Accessibility check
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  axe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm i --no-save axe-core playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Start site
+        run: |
+          npx next start -p 3120 &
+          npx wait-on http://localhost:3120 --timeout 60000
+      - name: axe on all pages (desktop + mobile) — fails on any violation
+        run: node scripts/a11y/axe-run.js http://localhost:3120
+      - name: Reflow, text spacing, focus, video controls
+        run: node scripts/a11y/deep-check.js http://localhost:3120

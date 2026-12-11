@@ -2,7 +2,7 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const axePath = require.resolve('axe-core/axe.min.js');
 const base = process.argv[2];
-const pages = ['/', '/order', '/contact', '/about', '/privacy', '/terms', '/ko', '/zh', '/zh-tw', '/es'].concat(process.argv[3] ? process.argv[3].split(',') : []);
+const pages = ['/', '/order', '/contact', '/about', '/privacy', '/terms', '/accessibility', '/ko', '/zh', '/zh-tw', '/es'].concat(process.argv[3] ? process.argv[3].split(',') : []);
 const tags = ['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice'];
 (async () => {
   const b = await chromium.launch();
@@ -25,5 +25,7 @@ const tags = ['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice'
   const agg = {};
   for (const [k, vs] of Object.entries(out)) for (const v of vs) { (agg[v.id] ||= { impact: v.impact, help: v.help, pages: new Set(), n: 0, sample: v.sample }); agg[v.id].pages.add(k); agg[v.id].n += v.n; }
   console.log('pages x viewports:', Object.keys(out).length, ' clean:', Object.entries(out).filter(([k,v]) => !v.length).length);
+  const failing = Object.keys(agg).length;
   for (const [id, a] of Object.entries(agg)) console.log(`\n[${a.impact}] ${id} - ${a.help}\n  pages: ${[...a.pages].join(', ')}\n  nodes: ${a.n}\n  e.g. ${a.sample[0]}`);
+  if (failing) process.exitCode = 1; // lets CI fail the build when a violation appears
 })();
