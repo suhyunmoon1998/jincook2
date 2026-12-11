@@ -85,7 +85,7 @@ export default function LocalizedLanding({ lang }: { lang: Lang }) {
               )}
               <h3 className="text-lg font-semibold text-ink">
                 {d.name}
-                {d.ko && <span lang="ko" className="ml-2 text-base font-normal text-ink/60">{d.ko}</span>}
+                {d.ko && <>{" "}<span lang="ko" className="ml-2 text-base font-normal text-ink/60">{d.ko}</span></>}
               </h3>
               <p className="mt-1 text-ink/75">{d.desc}</p>
             </li>
